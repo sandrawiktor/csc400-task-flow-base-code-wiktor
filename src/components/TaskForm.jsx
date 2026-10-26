@@ -1,12 +1,19 @@
+// Form for adding a new task or editing an existing one.
+// Flow: user fills fields → clicks submit → handleSubmit validates
+// → calls onSubmit (handleSave in App) → App updates state and saves.
+
 import { useState, useEffect } from 'react';
 
 function TaskForm({ onSubmit, editingTask, onCancel }) {
+  // Local form state — temporary values while the user is typing
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [dueDate, setDueDate] = useState('');
   const [priority, setPriority] = useState('medium');
   const [error, setError] = useState('');
 
+  // When editingTask changes (user clicked Edit), pre-fill the form.
+  // When editingTask is cleared (save or cancel), reset the form.
   useEffect(() => {
     if (editingTask) {
       setTitle(editingTask.title);
@@ -23,8 +30,9 @@ function TaskForm({ onSubmit, editingTask, onCancel }) {
     }
   }, [editingTask]);
 
+  // Fired when the user clicks "Add Task" or "Update Task"
   function handleSubmit(event) {
-    event.preventDefault();
+    event.preventDefault(); // Stop the browser from reloading the page
 
     const trimmedTitle = title.trim();
 
@@ -33,6 +41,7 @@ function TaskForm({ onSubmit, editingTask, onCancel }) {
       return;
     }
 
+    // Send form data up to App's handleSave function
     onSubmit({
       title: trimmedTitle,
       description: description.trim(),
@@ -40,6 +49,7 @@ function TaskForm({ onSubmit, editingTask, onCancel }) {
       priority,
     });
 
+    // Clear the form after a successful submit
     setTitle('');
     setDescription('');
     setDueDate('');
@@ -53,7 +63,7 @@ function TaskForm({ onSubmit, editingTask, onCancel }) {
     setDueDate('');
     setPriority('medium');
     setError('');
-    onCancel();
+    onCancel(); // Tell App to stop editing
   }
 
   return (

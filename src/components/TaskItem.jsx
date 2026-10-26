@@ -1,6 +1,10 @@
+// Displays a single task row with its details and action buttons.
+// Receives data and callbacks from TaskList — does not manage state itself.
+
 function TaskItem({ task, onEdit, onDelete, onToggleComplete }) {
   return (
     <li className={task.completed ? 'task-item completed' : 'task-item'}>
+      {/* Task details */}
       <div className="task-info">
         <h3>{task.title}</h3>
         {task.description && <p>{task.description}</p>}
@@ -10,6 +14,7 @@ function TaskItem({ task, onEdit, onDelete, onToggleComplete }) {
         </p>
       </div>
 
+      {/* Buttons call parent handlers passed down from App via TaskList */}
       <div className="task-actions">
         <button type="button" onClick={() => onToggleComplete(task.id)}>
           {task.completed ? 'Mark Incomplete' : 'Mark Complete'}
